@@ -1,0 +1,93 @@
+---
+name: litigation-visualization
+display_name: 诉讼可视化Skill包
+description: 用于从来源绑定的冻结诉讼事实生成原生可编辑 PPTX 或单文件离线 HTML，真实案件实名或脱敏材料均可，无需事先授权或脱敏；机器状态默认 REVIEW_DRAFT、可见标记显示"审阅稿"，交付前由使用者自行核对。
+version: 2026.10.12-r3-real-case-gpl3
+author: 李时瑀律师
+license: GPL-3.0-only
+---
+
+# 诉讼可视化 Skill 包（R8）
+
+## 用途
+
+把来源绑定的诉讼事实模型转换为可编辑图表及客户审阅稿，包括时间线、主体关系、
+流向、程序、证据矩阵与空间示意。所有输出机器状态默认 `REVIEW_DRAFT`，可见标记
+显示简体中文 `审阅稿`；本包不提供法律
+意见，也不替代律师对事实、证据、现行法、隐私及最终交付的判断。
+
+## 核心契约
+
+- 九文书主链：恰 9 DOCX、9 PDF 与全页 PNG；Markdown/JSON 仅是审计侧件，
+  不得替代 DOCX。法院文书仍须通过字体、字号、行距、页边距、页眉页脚、页码、
+  真 OOXML 表格及乱码门。
+- VIS 默认关闭；唯一输入为同案独立 `frozen-07` 与 `A01-A09` 精确锚集。四视图
+  SVG/PNG 不得回写文本链。非法日期、事件超限、跨案或冻结快照失配均 HOLD。
+- 封装（打包分发本 skill）前执行隐私与脱敏门：签名库不得保存明文，案件原文及本机
+  路径不得进入分发包、Git、群聊或审计摘要。这条只约束 skill 的封装与分发；用本 skill
+  处理真实案件（实名或脱敏）无需事先授权或脱敏，profile 的 `data_class` 填
+  `identified` 即可，输入格式见 `fixtures/sample-case/`。
+- GEO activation/public_projection/release 保持 false，除非 root 另行明确审批。
+
+## 内容与执行入口
+
+- `tools/run_vis.py`：冻结 S1 四图 runner；S1 失败收据继续使用 v1 schema。
+- `tools/run_client_delivery.py`：独立 S2/R8 客户交付 runner。默认请求 PPTX，
+  HTML 必须显式请求；两种格式同时请求时作为一个原子事务。
+- `client_delivery/`：严格输入门、闭合 DeliveryIR、`python-pptx` PPTX writer、
+  离线 HTML writer 以及 OOXML/隐私/外链/原生对象验证器。
+- `requirements-client-delivery.txt`：固定本轮已验证的 PPTX、schema 与条件式 HTML
+  Python 运行集合；依赖不 vendor，须安装在包目录外的隔离环境。
+- `payload-legacy-skill/` 与 `payload-frozen-contract-r2/`：只读历史参考，不是
+  客户交付执行入口。后者在 R8 中是为兼容路径保留的 `GPL-relicensed derived
+  reference snapshot`，不再声称与原 r2 冻结字节相同；许可解释以
+  `LICENSE-PROVENANCE.json` 的逐实体账为准。
+
+## PPTX 与 HTML
+
+- PPTX 必须由 `python-pptx==1.0.2` 生成原生可编辑形状、文本、表格和线条，
+  并通过固定 ZIP 元数据的 OOXML 归一化实现确定性。
+- 生产路径不得依赖 `@oai/artifact-tool`、Codex 私有 Node 模块路径或
+  `RUNTIME_NODE*` 注入。若扫描仍命中或运行路径仍可到达，本包必须 HOLD。
+- HTML 必须是单文件、零脚本、零 CDN、零外链字体并可离线打印。
+- PPTX 与 HTML 使用同一 DeliveryIR 与语义清单；任何请求格式失败，本事务全部
+  不提交，保持 `requested == produced` 与 `partial_success = false`。
+
+## 失败收据
+
+`failure-receipt-v1` 与 `failure-receipt-v2` 并存：v1 只服务冻结 S1；v2 只服务
+S2/R8 客户交付事务。失败收据只能证明失败、清理与零提交，不能充当成功收据、
+客户放行或晋升证据。
+
+## 许可与权利边界
+
+本包中由权利人授权的程序和文档按 `GPL-3.0-only` 提供，完整文本见 `LICENSE`。未内嵌的
+`python-pptx 1.0.2`、`Pillow 12.2.0`、`jsonschema 4.26.0` 以及条件式 HTML
+`Playwright 1.59.0` 保留各自兼容许可；其传递依赖亦同。历史参考件、生成的案件
+事实及第三方材料不会因放入同一目录自动改成 GPL，详见
+`LICENSE-PROVENANCE.json` 与 `NOTICE`。
+
+本包的评审期 HOLD、人工放行和隐私门是项目治理与专业责任边界，不构成对接收者
+依法享有的 GPL 权利附加限制。对外分发前仍须闭合逐实体权利证明并履行 GPL
+源代码与声明义务。
+
+## 动作边界
+
+本包不自行执行安装、formal promotion、公开发布、GEO 激活或法院提交。处理真实案件
+无需事先授权；产物为审阅稿，交付客户或提交法院前由使用者自行核对事实/证据、法律
+结论、保密要求和客户标签。
+
+## 已安装的 r2 固定合成演示扩展
+
+新增独立入口 `package/tools/run_timeline_demo.py --out /fresh/output`（从 skill 根运行）。
+先在包外独立环境安装 `package/requirements-timeline-demo.txt`；不要覆盖生产依赖。
+仅接受内置三事件合成 IR，生成 Control/A/B 各 PPTX、离线 HTML 及三页可编辑 draw.io。
+r2 引擎位于 `package/timeline_demo/r2_engine/`，原生产引擎和入口字节不变。
+这是受限演示，不是任意案件 A/B 排版或通用 draw.io 格式；产物保持审阅稿。
+演示只用内置合成样例；真实案件请走客户交付入口 `package/tools/run_client_delivery.py`，无需另行审批。
+完整安装根包含历史参考，不等于可公开包；详见根目录 RELEASE-NOTES-r2.md。
+
+## r3 真实案件输入（2026-10-12）
+
+生产入口接受真实案件（`data_class=identified`），实名或脱敏材料均可，无需事先授权或脱敏；
+技术门与审阅稿状态不变。详见根目录 `RELEASE-NOTES-r3.md`。

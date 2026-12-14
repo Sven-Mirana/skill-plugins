@@ -1,0 +1,32 @@
+{
+ "schema": "litviz.source-pins/v1",
+ "source_version": "2026.10.12-r3-real-case-gpl3",
+ "production_surface_sha256": "080414a68816f7600e69161091300c339864696fc515ea072be52a8fa038eb24",
+ "production_surface": {
+  "package/tools/run_client_delivery.py": "9ef5484036f8610d5a8658333001f00fc3504aea758ccacdadc834957b21d473",
+  "package/requirements-client-delivery.txt": "6853aab4e6683728f833cd43214b388a2e81b81cae1b2a851bba8f58afac821e",
+  "package/client_delivery/__init__.py": "3f466e99a6b0110a5e400be7485db5e70eadd3411c48534391cdac1d74d7a8bd",
+  "package/client_delivery/delivery_ir.py": "c93726b31984938946953a491d8937437fd4410592edef5f853c31de52e676e6",
+  "package/client_delivery/html_qa.py": "5b96d728d70d2af03afc19d7869a26fda3890a2961b5068c6ae6e845a127e6a6",
+  "package/client_delivery/html_static_ledger.py": "f27fc8e82ff876af26494b0eeb67280c879838380c68fd41af367124b625ba51",
+  "package/client_delivery/html_writer.py": "48de3fe71aa225433939118844cd94936c7b36fe31196cedfea97324b8d5c1af",
+  "package/client_delivery/input_gate.py": "25f5c84f070a25e81ea7787f36ede1904c8c9abc0b38c903c856cb4aee9aacb0",
+  "package/client_delivery/pptx_writer.py": "3c4fd670f973d5d7798f66816b6e78d06e9ecaa170ca85019801b5aefd4f90f0",
+  "package/client_delivery/semantic_inventory.py": "04a998fd9a659710467703ce19af3a8a41b010e3c2aec5ecc317b041a252599d",
+  "package/client_delivery/verify.py": "89889cb57bba8344b61b5bb8b844f825c46602f69008cb1f04927662bea8be43",
+  "package/viz-engine/README-ENGINE.md": "6f9cd2a4ac3d9389177a2c5bc060fb646fde6dacb75494af9333e37d0a8bceee",
+  "package/viz-engine/mother-build_t4.py": "d20e8545bdd93c977099b9b40292e0df6cc1bcbbcb7be1d2e0ac490c38055f04",
+  "package/viz-engine/mother-render_t4.py": "6447260c9f966dda4b937c17a359021e9be5eece56172c1949c5872ee81c2f49",
+  "package/viz-engine/recovery-gen_case_views.py": "cf236d5d2e720e18d839a1526974d05defacba1b4434520e8f129ea1cefdcdd1",
+  "package/viz-engine/recovery-render_views.py": "ef4a39238c1d040941eb61d69f34fd9abb3729abf0c89972b95846e048ae9de2",
+  "references/contracts/artifact-manifest-v1.schema.json": "ecbebb663dd7b209f1ee28761bd97f741075570ea67f0a26563ca8ff616f76ef",
+  "references/contracts/artifact-manifest-v2.schema.json": "5fe33d0a56004d1c4f6150ed855f7d85cd6df3513e5d4c78ec17c28730c583cd",
+  "references/contracts/client-release-receipt-v1.schema.json": "6a504f25f2f62ef1d3d3c5038e46d45d78af9e2aa925efa3000483eb521314ba",
+  "references/contracts/confirmation-receipt-v1.schema.json": "0870b368497ca1b96b7568846d8b628ded2ed53e4d2e002929f86cc521c39991",
+  "references/contracts/delivery-ir-v1.schema.json": "510903dd5b843ff699fd3f8ebdd75f262293ba8cabeed182823b96d11c9a807f",
+  "references/contracts/failure-receipt-v1.schema.json": "076c0c6b556f3890eadff6786be4b0cac772a6d00fe895e6f459d120171a55bf",
+  "references/contracts/failure-receipt-v2.schema.json": "6e9b6d621221cf44900d61ee175dbaab34830ca3233abd09d3443850b596a7d0",
+  "references/contracts/render-ir-v1.schema.json": "59a14b495909783b65069cda8744fb78ddf023a34bc597bdcc3be00df9d737c6"
+ },
+ "note": "r3 精确待验源，源引擎逐字节不改；doctor/setup/run 前核对"
+}

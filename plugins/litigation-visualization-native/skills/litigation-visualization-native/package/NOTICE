@@ -1,0 +1,30 @@
+诉讼可视化 Skill 包 R8
+Copyright (C) 2026 李时瑀律师
+
+本包中由权利人授权的程序与文档依据 GNU General Public License version 3 only
+（SPDX-License-Identifier: GPL-3.0-only）提供；完整文本见 LICENSE。
+
+逐项来源与历史记录见 LICENSE-PROVENANCE.json。保留原有 MIT 权利和第三方许可。
+运行时依赖及其分发方式以本版 THIRD-PARTY-NOTICES.md 为准。
+
+领域引擎第三方依赖
+
+- python-pptx 1.0.2 — MIT License；PPTX 生产直接依赖。
+- Pillow 12.2.0（python-pptx 要求 >=3.3.2）— MIT-CMU；QA 预览/字体度量直接依赖。
+- jsonschema 4.26.0 — MIT；DeliveryIR、产物与收据 schema 运行时验证直接依赖。
+- lxml 6.1.1（python-pptx 要求 >=3.1.0）— BSD-3-Clause；传递依赖。
+- XlsxWriter 3.2.9（python-pptx 要求 >=0.5.7）— BSD-2-Clause；传递依赖。
+- typing-extensions 4.15.0（python-pptx 要求 >=4.9.0）— PSF-2.0；传递依赖。
+- attrs 26.1.0、jsonschema-specifications 2025.9.1、referencing 0.37.0、
+  rpds-py 0.30.0 — MIT；jsonschema 传递依赖。
+- Playwright 1.59.0（请求 HTML 时必需）— Apache-2.0；浏览器可执行文件由宿主提供。
+- pyee 13.0.1 — MIT；greenlet 3.5.1 — MIT AND PSF-2.0；Playwright 传递依赖。
+
+本包不包含、复制或分发 @oai/artifact-tool；R8 PPTX 生产路径不得依赖它。
+
+GPL 授予的复制、修改和再分发权利不因内部候选状态而被附加限制。候选 HOLD、
+formal promotion、人工客户放行、隐私与法院提交门是项目治理和专业责任状态，
+不是对 GPL 权利的额外许可条件。案件事实、证据、个人信息、客户材料、商标和其他
+第三方内容保留其各自权利，不能从本程序许可证推导出再许可。
+
+本程序按 GPL 第 15、16 节在无担保条件下提供，不构成法律意见，也不保证案件结果。

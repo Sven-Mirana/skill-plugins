@@ -1,0 +1,11 @@
+{
+  "name": "litigation-visualization-native",
+  "version": "1.0.0-rc.5",
+  "description": "诉讼可视化（原生插件）：把已出件直租工作区的同案冻结07转成可编辑PPTX审阅稿，可选离线HTML；执行案件走r4全流程：读材料写逐字核对的事实表，律师核定后冻结版本，出法官版、客户版、律师作战板审阅稿，支持续版、差异和按受众交付。图上的字只来自冻结事实表。",
+  "author": {
+    "name": "李时瑀律师",
+    "email": "noreply@example.invalid"
+  },
+  "license": "GPL-3.0-only",
+  "skills": "./skills/"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "litigation-visualization.author-rights/v2-gpl3",
+  "name": "李时瑀律师",
+  "role": "author-and-declared-rights-holder",
+  "copyright": "Copyright (C) 2026 李时瑀律师",
+  "license_spdx": "GPL-3.0-only",
+  "license_file": "LICENSE",
+  "external_release_rights_proof": "HOLD-per-entity-independent-proof"
+}

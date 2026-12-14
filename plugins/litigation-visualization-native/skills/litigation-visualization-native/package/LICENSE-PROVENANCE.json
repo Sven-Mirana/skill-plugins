@@ -1,0 +1,392 @@
+{
+  "authorization": {
+    "scope": "Public native plugin distribution. Internal session references omitted.",
+    "client_release_authorized": false,
+    "real_case_input_gate_removed": true
+  },
+  "distribution_conclusion": {
+    "full_installed_tree_public_distribution": "HOLD historical reference rights",
+    "public_subset_provenance": "references/r2-public-license-provenance.json",
+    "selected_public_r2_subset": "separately sealed and verified against historical public MIT lineage",
+    "selected_public_r3_subset": "sealed separately as the r3 GitHub source tree; see RELEASE-NOTES-r3.md"
+  },
+  "historical_candidate_only_entities": [
+    {
+      "classification": "historical_candidate_only_not_distributed",
+      "current_installed_path": false,
+      "historical_receipt_sha256": "sha256:d276ad86755da057f8195224791913440783b4d1ed4fd128795e058da24f8184",
+      "path_or_scope": "RATIONALE.md"
+    },
+    {
+      "classification": "historical_candidate_only_not_distributed",
+      "current_installed_path": false,
+      "historical_receipt_sha256": "sha256:d276ad86755da057f8195224791913440783b4d1ed4fd128795e058da24f8184",
+      "path_or_scope": "EVIDENCE.md"
+    },
+    {
+      "classification": "historical_candidate_only_not_distributed",
+      "current_installed_path": false,
+      "historical_receipt_sha256": "sha256:d276ad86755da057f8195224791913440783b4d1ed4fd128795e058da24f8184",
+      "path_or_scope": "validation/**"
+    },
+    {
+      "classification": "historical_candidate_only_not_distributed",
+      "current_installed_path": false,
+      "historical_receipt_sha256": "sha256:d276ad86755da057f8195224791913440783b4d1ed4fd128795e058da24f8184",
+      "path_or_scope": "manifest.json"
+    },
+    {
+      "classification": "historical_candidate_only_not_distributed",
+      "current_installed_path": false,
+      "historical_receipt_sha256": "sha256:d276ad86755da057f8195224791913440783b4d1ed4fd128795e058da24f8184",
+      "path_or_scope": "PATCH.diff"
+    }
+  ],
+  "known_conflicts_and_gates": [
+    {
+      "evidence": "118 paths; 117-entry whole-root ledger; 112-file immutable baseline",
+      "id": "INSTALLED-BASELINE-SELF-CONTAINMENT",
+      "required_action": "Keep the ledger and six-file governance allowlist current.",
+      "severity": "resolved"
+    },
+    {
+      "evidence": "sha256:d276ad86755da057f8195224791913440783b4d1ed4fd128795e058da24f8184",
+      "id": "HISTORICAL-R4-RECEIPT",
+      "required_action": "Do not present the historical 121-file candidate receipt as a current installed receipt.",
+      "severity": "historical-only"
+    },
+    {
+      "evidence": "sha256:08b9c4432bfad47643bb76d9bf55eeb9e64a121bbccb0a3266cada24634f77f6",
+      "id": "DONOR-VENDOR",
+      "required_action": "Do not copy or integrate donor code, assets, schemas, dependencies, fonts, or runtime services.",
+      "severity": "HOLD-ZERO-VENDOR"
+    },
+    {
+      "evidence": "The authorization is limited to installed baseline and synthetic timeline POC.",
+      "id": "CLIENT-COURT-EXTERNAL-HUMAN-RELEASE",
+      "required_action": "Keep client, court, public, fact, legal, privacy, WPS and PowerPoint release gates closed.",
+      "severity": "HOLD"
+    },
+    {
+      "evidence": "Historical entity-level rights caveats remain in the current table.",
+      "id": "ENTITY-RIGHTS-PROOF",
+      "required_action": "Resolve rights-proof caveats before any external distribution.",
+      "severity": "HOLD-FOR-EXTERNAL-RELEASE"
+    },
+    {
+      "evidence": "The r3 public production entry accepts identified case inputs.",
+      "id": "REAL-CASE-INPUT",
+      "required_action": "The production input gate accepts identified real-case material; do not reintroduce de-identification or prior-authorization holds on input.",
+      "severity": "resolved"
+    }
+  ],
+  "non_vendored_dependencies": [
+    {
+      "license": "MIT",
+      "name": "python-pptx",
+      "package_treatment": "separate compatible dependency; not relicensed",
+      "role": "direct editable-PPTX authoring dependency",
+      "vendored": false,
+      "version": "1.0.2"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "lxml",
+      "package_treatment": "separate compatible dependency; exact installed notice must be retained",
+      "role": "python-pptx transitive dependency",
+      "vendored": false,
+      "version": "6.1.1 tested; python-pptx requirement >=3.1.0"
+    },
+    {
+      "license": "MIT-CMU",
+      "name": "Pillow",
+      "package_treatment": "separate compatible dependency; exact installed notice must be retained",
+      "role": "direct deterministic QA-preview and font-metrics dependency; also required by python-pptx",
+      "vendored": false,
+      "version": "12.2.0 tested; python-pptx requirement >=3.3.2"
+    },
+    {
+      "license": "MIT",
+      "name": "jsonschema",
+      "package_treatment": "separate compatible dependency; pinned in the tested runtime lock",
+      "role": "direct runtime validation of DeliveryIR and artifact/receipt schemas",
+      "vendored": false,
+      "version": "4.26.0"
+    },
+    {
+      "license": "MIT",
+      "name": "attrs",
+      "package_treatment": "separate compatible dependency; pinned in the tested runtime lock",
+      "role": "jsonschema transitive dependency",
+      "vendored": false,
+      "version": "26.1.0"
+    },
+    {
+      "license": "MIT",
+      "name": "jsonschema-specifications",
+      "package_treatment": "separate compatible dependency; pinned in the tested runtime lock",
+      "role": "jsonschema transitive dependency",
+      "vendored": false,
+      "version": "2025.9.1"
+    },
+    {
+      "license": "MIT",
+      "name": "referencing",
+      "package_treatment": "separate compatible dependency; pinned in the tested runtime lock",
+      "role": "jsonschema transitive dependency",
+      "vendored": false,
+      "version": "0.37.0"
+    },
+    {
+      "license": "MIT",
+      "name": "rpds-py",
+      "package_treatment": "separate compatible dependency; pinned in the tested runtime lock",
+      "role": "jsonschema transitive dependency",
+      "vendored": false,
+      "version": "0.30.0"
+    },
+    {
+      "license": "BSD-2-Clause",
+      "name": "XlsxWriter",
+      "package_treatment": "separate compatible dependency; exact installed notice must be retained",
+      "role": "python-pptx transitive dependency",
+      "vendored": false,
+      "version": "3.2.9 tested; python-pptx requirement >=0.5.7"
+    },
+    {
+      "license": "PSF-2.0",
+      "name": "typing-extensions",
+      "package_treatment": "separate compatible dependency; exact installed notice must be retained",
+      "role": "python-pptx transitive dependency",
+      "vendored": false,
+      "version": "4.15.0 tested; python-pptx requirement >=4.9.0"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "Playwright",
+      "package_treatment": "separate compatible dependency; browser executable is host-provided and neither dependency is embedded in client output",
+      "role": "direct conditional HTML screen/print QA and commit-gate dependency; not the PPTX writer",
+      "vendored": false,
+      "version": "1.59.0 tested; required when HTML output is requested"
+    },
+    {
+      "license": "MIT",
+      "name": "pyee",
+      "package_treatment": "separate compatible dependency; pinned in the tested runtime lock",
+      "role": "Playwright transitive dependency",
+      "vendored": false,
+      "version": "13.0.1"
+    },
+    {
+      "license": "MIT AND PSF-2.0",
+      "name": "greenlet",
+      "package_treatment": "separate compatible dependency; pinned in the tested runtime lock",
+      "role": "Playwright transitive dependency",
+      "vendored": false,
+      "version": "3.5.1"
+    },
+    {
+      "license": "not accepted for this production boundary",
+      "name": "@oai/artifact-tool",
+      "package_treatment": "excluded and prohibited; historical audit mentions do not authorize runtime use",
+      "role": "none in R8 production",
+      "vendored": false,
+      "version": null
+    }
+  ],
+  "per_entity_rights_table": [
+    {
+      "basis": "historical R8 GPL rights grant retained for licensing; no R4 promotion authority",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "installed root skill and delivery-boundary documentation",
+      "original_license": "new candidate-original work",
+      "path_or_scope": "../SKILL.md, ../references/client-delivery-contract-v1.md, ../references/python-pptx-runtime-boundary.md",
+      "source_or_author": "Codex-authored under root's direct instruction",
+      "status": "GPL-GRANTED",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "current root directive; LICENSE is the unmodified FSF GPLv3 license document",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "R8 package entry, licensing and dependency-boundary documentation",
+      "original_license": "new or revised package-original work",
+      "path_or_scope": "SKILL.md, README.md, NOTICE, LICENSE, LICENSE-PROVENANCE.json, requirements-client-delivery.txt",
+      "source_or_author": "李时瑀律师 and Codex under root authorization",
+      "status": "GPL-GRANTED",
+      "third_party_expression_copied": "only the license text whose verbatim copying is expressly permitted"
+    },
+    {
+      "basis": "declared author/rightsholder current grant",
+      "current_license": "GPL-3.0-only for the metadata expression under current root directive",
+      "entity_class": "historical authorship metadata",
+      "original_license": "MIT-era metadata",
+      "path_or_scope": "AUTHOR.json",
+      "risk": "Independent identity and ownership proof remains required before external release.",
+      "source_or_author": "李时瑀律师",
+      "status": "GPL-GRANTED-METADATA-REPAIRED",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "same declared rights holder's current GPL grant; no python-pptx or Claude implementation expression copied",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "S2/R8 client-delivery implementation",
+      "original_license": "MIT candidate-original work in R7/S2",
+      "path_or_scope": "client_delivery/**, tools/run_client_delivery.py",
+      "risk": "Keep the executable zero-scan and clean-environment route as mandatory regression gates.",
+      "source_or_author": "locally authored under root authorization",
+      "status": "GPL-GRANTED-RUNTIME-R3-VERIFIED",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "declared rights holder's current GPL grant",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "frozen S1 public runner",
+      "original_license": "MIT under prior rights-holder grant",
+      "path_or_scope": "tools/run_vis.py",
+      "source_or_author": "李时瑀律师 with locally authored integrity revision",
+      "status": "GPL-GRANTED-S1-BEHAVIOR-FROZEN",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "original GPL lineage plus declared rights holder's current only-version grant",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "rights-holder-owned historical engine entity",
+      "original_license": "GPL-3.0",
+      "path_or_scope": "viz-engine/mother-build_t4.py",
+      "source_or_author": "李时瑀律师; source hash previously recorded as aefe84ed02020aa8d2c3b987b156eb95aa6b08fa31362bb4f85c5007fd4a164a",
+      "status": "GPL-GRANTED-RIGHTS-PROOF-PENDING",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "original GPL lineage plus declared rights holder's current only-version grant",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "rights-holder-owned historical engine entity",
+      "original_license": "GPL-3.0",
+      "path_or_scope": "viz-engine/mother-render_t4.py",
+      "source_or_author": "李时瑀律师; source hash previously recorded as 6447260c9f966dda4b937c17a359021e9be5eece56172c1949c5872ee81c2f49",
+      "status": "GPL-GRANTED-RIGHTS-PROOF-PENDING",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "original GPL lineage plus declared rights holder's current only-version grant",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "rights-holder-owned historical reference engine",
+      "original_license": "GPL-3.0 in the V1.0.4 source package",
+      "path_or_scope": "viz-engine/recovery-gen_case_views.py",
+      "source_or_author": "李时瑀律师; source hash previously recorded as cf236d5d2e720e18d839a1526974d05defacba1b4434520e8f129ea1cefdcdd1",
+      "status": "GPL-GRANTED-NON-EXECUTABLE-REFERENCE",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "original GPL lineage plus declared rights holder's current only-version grant",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "rights-holder-owned historical reference engine",
+      "original_license": "GPL-3.0 in the V1.0.4 source package",
+      "path_or_scope": "viz-engine/recovery-render_views.py",
+      "source_or_author": "李时瑀律师; source hash previously recorded as ef4a39238c1d040941eb61d69f34fd9abb3729abf0c89972b95846e048ae9de2",
+      "status": "GPL-GRANTED-NON-EXECUTABLE-REFERENCE",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "declared rights holder's current GPL grant",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "package-original reference-boundary documentation",
+      "original_license": "MIT under prior rights-holder grant",
+      "path_or_scope": "viz-engine/README-ENGINE.md, REFERENCE-PAYLOADS.md",
+      "source_or_author": "李时瑀律师",
+      "status": "GPL-GRANTED",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "declared author/rightsholder current direct grant",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "rights-holder-owned historical skill snapshot",
+      "original_license": "previous candidate did not separately declare a license",
+      "path_or_scope": "payload-legacy-skill/**",
+      "risk": "Independent ownership proof remains required before external release.",
+      "source_or_author": "李时瑀律师",
+      "status": "GPL-GRANTED-NON-EXECUTABLE-REFERENCE",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "current direct grant by the declared author/rightsholder; nested LICENSE.md points to the root GPL text and preserves third-party rights",
+      "current_license": "GPL-3.0-only for the declared rights holder's original expression",
+      "entity_class": "rights-holder-owned historical contract and method reference snapshot",
+      "original_license": "proprietary internal notice in the historical snapshot",
+      "path_or_scope": "payload-frozen-contract-r2/**",
+      "risk": "If review finds copied third-party expression beyond quotation/citation rights, that entity must be removed, separately licensed or held; the current grant cannot relicense third-party work.",
+      "source_or_author": "李时瑀律师; public researchers are cited as method sources only",
+      "status": "GPL-GRANTED-NON-EXECUTABLE-REFERENCE-RIGHTS-PROOF-PENDING",
+      "third_party_expression_copied": "no third-party program code identified in the existing provenance record; citations and third-party rights remain separate"
+    },
+    {
+      "basis": "declared rights holder's current GPL grant; fixture is recorded as synthetic",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "synthetic test fixture",
+      "original_license": "GPL-3.0 historical sample plus MIT-era candidate additions",
+      "path_or_scope": "fixtures/sample-case/**",
+      "source_or_author": "李时瑀律师 and locally authored R8 synthetic profile",
+      "status": "GPL-GRANTED-SYNTHETIC-ONLY",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "historical R8 GPL rights grant retained for licensing; no R4 promotion authority",
+      "current_license": "GPL-3.0-only for copyrightable candidate-original expression; factual hashes are not recharacterized",
+      "entity_class": "generated package and validation metadata",
+      "original_license": "MIT-era generated metadata",
+      "path_or_scope": "evidence/**, DESENSITIZE-SCAN-RECEIPT.json, PACKAGE-MANIFEST.json, PACKAGE-RECEIPT.json, SHA256SUMS.txt",
+      "risk": "Every PRE-ACTUAL or FINAL-FROZEN snapshot must regenerate these files after all included inputs freeze.",
+      "source_or_author": "local package build and validation processes",
+      "status": "GPL-GRANTED-REBUILT-PER-SNAPSHOT",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "historical R8 GPL rights grant retained for licensing; no R4 promotion authority",
+      "current_license": "GPL-3.0-only",
+      "entity_class": "candidate-original schemas and verification contracts",
+      "original_license": "MIT candidate-original work in S2",
+      "path_or_scope": "../references/contracts/**, ../references/renderer-donor-contract.md, ../references/verification-algorithms-v1.md",
+      "source_or_author": "locally authored under root authorization",
+      "status": "GPL-GRANTED",
+      "third_party_expression_copied": false
+    },
+    {
+      "basis": "historical R8 GPL rights grant retained for licensing; no R4 promotion authority",
+      "current_license": "GPL-3.0-only for candidate-original expression",
+      "entity_class": "installed target-bound governance metadata",
+      "original_license": "candidate-original or generated metadata",
+      "path_or_scope": "../INSTALL-ADAPTER.json",
+      "risk": "The target-bound adapter is covered by the whole-root ledger.",
+      "source_or_author": "local candidate build",
+      "status": "GPL-GRANTED-INSTALLED-BASELINE-R2",
+      "third_party_expression_copied": false
+    }
+  ],
+  "production_dependency_policy": {
+    "artifact_tool_status": "prohibited from the R8 executable production path and not distributed",
+    "artifact_tool_zero_scan_required": true,
+    "clean_environment_actual_route_required": true,
+    "codex_private_runtime_allowed": false,
+    "dependency_installation": "external isolated environment only; not vendored",
+    "pptx_direct_dependency": "python-pptx==1.0.2"
+  },
+  "program_license": {
+    "copyright_notice": "Copyright (C) 2026 李时瑀律师",
+    "license_file": "LICENSE",
+    "license_text_status": "complete-unmodified-GPLv3-text",
+    "spdx_expression": "GPL-3.0-only"
+  },
+  "record_date": "2026-08-16",
+  "schema": "litigation-visualization.license-provenance/v8-local-full-root",
+  "scope_rules": {
+    "candidate_original_work": "GPL-3.0-only",
+    "generated_case_output": "case facts, evidence, personal information, client content, fonts, trademarks and other third-party material retain their own rights",
+    "governance_note": "GPL licensing provenance is distinct from candidate promotion, install, human release, privacy and court-submission authorization.",
+    "rights_holder_owned_historical_work": "GPL-3.0-only grant retained as historical license provenance; no R4 promotion or installation authorization is inherited",
+    "third_party_content": "not relicensed merely because it appears beside or is processed by the Program",
+    "third_party_dependencies": "retain their own compatible licenses and are not vendored or relicensed"
+  },
+  "snapshot_phase": "install_candidate",
+  "version": "2026.10.12-r3-real-case-gpl3",
+  "native_release_scope": "Historical rights notes below relate to the installed baseline. This public plugin preserves the r3 production files and historical MIT notices. Third-party rights are unchanged."
+}
