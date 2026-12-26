@@ -8,15 +8,15 @@
       "license": "MIT",
       "upstream": "Sven-Mirana/sublation",
       "asset": "sublation-6.0.0-claude-code.1-github-source.zip",
-      "sha256": "571ed75f87f97d7789e64f21006723062747298734f5e18cbfeb93282b489fe7",
-      "bytes": 691478,
+      "sha256": "499d75373b59225034c33c08b90a3667319a9e95dbc99b1ba92f47f646468784",
+      "bytes": 691645,
       "files": 217,
       "variant": "Claude Code 插件源码",
       "changes": [
         "同步 Sublation 6.0.0 的技能治理流程与项目群聊。",
         "保留显式入口，增加 chat 子命令和安装后隔离验证。"
       ],
-      "original_sha256": "571ed75f87f97d7789e64f21006723062747298734f5e18cbfeb93282b489fe7",
+      "original_sha256": "499d75373b59225034c33c08b90a3667319a9e95dbc99b1ba92f47f646468784",
       "download": "https://github.com/Sven-Mirana/skill-plugins/releases/download/sublation-v6.0.0-claude-code.1/sublation-6.0.0-claude-code.1-github-source.zip",
       "release": "sublation-v6.0.0-claude-code.1",
       "verification": "已在 macOS 上核对插件和市场清单，在隔离配置安装并检查入口、范围校验、合成项目建群、新版首页和本群上下文。"
