@@ -1,4 +1,4 @@
-7c79d7de92ea9828c25db1ab228941125973306b9c15d3f9795233b8358d6f97  sublation-5.0.0-claude-code.4-9f340ce-github-source.zip
+571ed75f87f97d7789e64f21006723062747298734f5e18cbfeb93282b489fe7  sublation-6.0.0-claude-code.1-github-source.zip
 9f95ff671b715794742ac098ba96e859764a9c002418ad52ae4471ed67fb2c03  gaotao-native-github-full-1.0.0-rc.16.2.zip
 d1d9cde113bc41d6fecfd1a0787cbf6bbe42efac48dcfd8fc26c0f9647007c50  sales-contract-native-github-full-1.0.0-rc.13.2.zip
 f0905eb94f680876e7d3b7082940857691a6319bb1bf0ce699d916128c799079  dsh-recovery-right-wbr7-3.1.3-wb-r7.2.tgz

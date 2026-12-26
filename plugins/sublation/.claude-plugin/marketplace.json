@@ -1,6 +1,6 @@
 {
   "name": "sublation",
-  "description": "Sublation（技能扬弃）单插件 marketplace：用户显式触发的 Skill 治理入口，随包复用 MIT V5.0.0 方法、参考与 Python CLI。",
+  "description": "Sublation 6.0 独立本地插件市场，包含技能治理和新版项目群聊。",
   "owner": {
     "name": "Sven-Mirana",
     "url": "https://github.com/Sven-Mirana"
@@ -9,7 +9,7 @@
     {
       "name": "sublation",
       "source": "./",
-      "description": "技能扬弃 Sublation V5.0.0 的 Claude Code 显式入口（/sublation:sublation）。默认只读、只建议；不含 hook、MCP、后台任务、自动晋升或 live routing。",
+      "description": "Sublation 6.0 技能扬弃与项目群聊。在 /sublation:sublation 中显式调用，支持候选评审、用户决策与观察窗，使用 chat 管理项目群聊。",
       "category": "governance",
       "tags": [
         "sublation",

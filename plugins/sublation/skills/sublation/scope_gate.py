@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scope gate for the Claude Code entry of Skill Sublation.
 
-The bundled V5.0.0 CLIs trust the paths they are given: ``candidate.py``
+The bundled V6.0.0 CLIs trust the paths they are given: ``candidate.py``
 copies a source tree with symlinks followed, ``observe.py`` hashes it the same
 way, and ``audit.py`` reads whatever directories a candidate manifest names.
 This gate checks the real, resolved locations first and only then runs the

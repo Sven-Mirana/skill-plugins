@@ -6,7 +6,8 @@
   "plugins": [
     {
       "name": "sublation",
-      "source": "./plugins/sublation"
+      "source": "./plugins/sublation",
+      "description": "Sublation 6.0 技能扬弃与项目群聊，通过 /sublation:sublation 显式调用。"
     },
     {
       "name": "litigation-visualization-native",

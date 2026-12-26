@@ -1,8 +1,6 @@
 """Contract tests for the Claude Code plugin packaging of Skill Sublation.
 
-Standard library only. These tests live outside ``scripts/`` on purpose: the
-existing CI asserts ``Ran 271 tests`` for ``scripts/test_*.py`` and that count
-must not change.
+Standard library only. These tests exercise the explicit plugin entry separately.
 
 They check structure and stated boundaries. They do not start Claude Code and
 prove nothing about how a model behaves once the entry skill is loaded.
@@ -14,6 +12,9 @@ import hashlib
 import json
 import re
 import unittest
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -316,11 +317,57 @@ class EntrySkillTests(unittest.TestCase):
             self.assertIn(phrase, self.body)
 
 
+class ProjectChatTests(unittest.TestCase):
+    def test_chat_is_reachable_from_the_single_explicit_skill(self) -> None:
+        fields, body = split_frontmatter(ENTRY.read_text(encoding="utf-8"))
+        self.assertIn("chat", fields["argument-hint"].split("]")[0].split("|"))
+        for phrase in ("${CLAUDE_PLUGIN_ROOT}/scripts/fourchat.py",
+                       "${CLAUDE_PLUGIN_ROOT}/references/four-party-chat.md",
+                       "verify-live --require-context", "不能授权晋升",
+                       "--speaker claude-code", "确认权责分工"):
+            self.assertIn(phrase, body)
+
+    def test_documented_marketplace_is_the_plugin_catalog(self) -> None:
+        guide = (ROOT / "CLAUDE-CODE-PLUGIN.md").read_text(encoding="utf-8")
+        self.assertIn("claude plugin marketplace add Sven-Mirana/skill-plugins", guide)
+        self.assertIn("claude plugin install sublation@sven-mirana-skill-plugins", guide)
+        self.assertNotIn("marketplace add Sven-Mirana/sublation", guide)
+        self.assertIn(read_json(PLUGIN_DIR / "plugin.json")["version"], guide)
+
+    @unittest.skipUnless(sys.platform in ("linux", "darwin"), "POSIX room")
+    def test_chat_cli_finds_its_own_template_outside_plugin_root(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="项目 空格 ") as directory:
+            project = Path(directory).resolve()
+            cli = ROOT / "scripts" / "fourchat.py"
+            result = subprocess.run([sys.executable, "-B", str(cli), "init",
+                                     "--project", str(project), "--name", "测试项目",
+                                     "--roster", "antigravity", "--json"],
+                                    cwd=project, text=True, capture_output=True, timeout=20)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(json.loads(result.stdout))
+            room = project / ".four-party-chat"
+            self.assertTrue(room.is_dir())
+            for relative in ("room_live.py", "seat_clients.py", "server.py",
+                             "app/index.html", "app/live.js", "app/classic.html"):
+                self.assertEqual(sha256_file(room / relative),
+                                 sha256_file(ROOT / "assets/room-template" / relative))
+
+
 class ReleaseRecordTests(unittest.TestCase):
-    def test_bundled_method_is_the_released_v5_payload(self) -> None:
+    def test_bundled_method_is_the_released_v6_payload(self) -> None:
         released = read_sums(ROOT / "SHA256SUMS.txt")
-        for relative in ("SKILL.md", "version.json", "README.md", "routing.json"):
+        self.assertEqual(read_json(ROOT / "version.json")["version"], "6.0.0")
+        for relative in ("SKILL.md", "version.json", "README.md", "routing.json",
+                         "scripts/fourchat.py", "scripts/context_upgrade.py",
+                         "references/four-party-chat.md", "assets/room-template/room_live.py",
+                         "assets/room-template/app/index.html", "assets/room-template/app/live.js"):
             self.assertEqual(sha256_file(ROOT / relative), released[relative], relative)
+
+    def test_all_packaged_source_checksums(self) -> None:
+        listed = read_sums(ROOT / "GITHUB-SHA256SUMS.txt")
+        self.assertIn("SHA256SUMS.txt", listed)
+        for relative, digest in listed.items():
+            self.assertEqual(sha256_file(ROOT / relative), digest, relative)
 
     def test_fixed_release_lists_do_not_mention_plugin_files(self) -> None:
         added = {*ADDED_FILES, PLUGIN_SUMS.name}

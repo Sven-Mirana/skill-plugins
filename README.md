@@ -6,7 +6,7 @@
 
 | 项目 | 版本与下载 | 形态 |
 | --- | --- | --- |
-| Sublation | [5.0.0-claude-code.4](https://github.com/Sven-Mirana/skill-plugins/releases/download/skill-bundle-2026.11.10/sublation-5.0.0-claude-code.4-9f340ce-github-source.zip) | Claude Code 插件源码 |
+| Sublation | [6.0.0-claude-code.1](https://github.com/Sven-Mirana/skill-plugins/releases/download/sublation-v6.0.0-claude-code.1/sublation-6.0.0-claude-code.1-github-source.zip) | Claude Code 插件源码 |
 | 皋陶 | [1.0.0-rc.16.2](https://github.com/Sven-Mirana/skill-plugins/releases/download/legal-plugins-2026.12.25/gaotao-native-github-full-1.0.0-rc.16.2.zip) | 插件完整源码包 |
 | 买卖合同纠纷 | [1.0.0-rc.13.2](https://github.com/Sven-Mirana/skill-plugins/releases/download/legal-plugins-2026.12.25/sales-contract-native-github-full-1.0.0-rc.13.2.zip) | 插件完整源码包 |
 | 追偿权纠纷 | [3.1.3-wb-r7.2](https://github.com/Sven-Mirana/skill-plugins/releases/download/legal-plugins-2026.12.25/dsh-recovery-right-wbr7-3.1.3-wb-r7.2.tgz) | DeepSeek Harness 原生安装包 |
@@ -62,12 +62,14 @@ Windows 10/11 x64 安装包自带 Python 和主依赖。执行案件出图可直
 
 ## Sublation 安装
 
+Sublation 6.0 将技能治理和项目群聊放在同一入口。安装方法及平台要求见[插件说明](plugins/sublation/CLAUDE-CODE-PLUGIN.md)，方法与脚本见[独立 Skill](https://github.com/Sven-Mirana/sublation/releases/tag/v6.0.0)。
+
 ```bash
 claude plugin marketplace add Sven-Mirana/skill-plugins
 claude plugin install sublation@sven-mirana-skill-plugins
 ```
 
-在 Claude Code 会话输入 `/sublation:sublation`。追偿权使用 DeepSeek Harness 原生安装包，其余项目的使用方式见各包说明。
+在 Claude Code 会话输入 `/sublation:sublation status` 查看用法，或用 `/sublation:sublation chat` 管理指定项目群聊。追偿权使用 DeepSeek Harness 原生安装包，其余项目的使用方式见各包说明。
 
 融资租赁公开范围为普通直租纠纷。
 
