@@ -2,16 +2,28 @@
 
 本仓库公开六个 Skill 与插件项目。源码与安装包可从 Releases 下载，适用许可见各包内的 LICENSE 和来源声明。
 
-[诉讼可视化本次更新](https://github.com/Sven-Mirana/skill-plugins/releases/tag/litigation-visualization-2026.12.14) · [版本与下载清单](PACKAGES.json) · [SHA-256 校验](SHA256SUMS.txt) · [往期合集](https://github.com/Sven-Mirana/skill-plugins/releases/tag/skill-bundle-2026.11.10)
+[四款办案插件更新](https://github.com/Sven-Mirana/skill-plugins/releases/tag/legal-plugins-2026.12.25) · [诉讼可视化更新](https://github.com/Sven-Mirana/skill-plugins/releases/tag/litigation-visualization-2026.12.14) · [版本与下载清单](PACKAGES.json) · [SHA-256 校验](SHA256SUMS.txt) · [往期合集](https://github.com/Sven-Mirana/skill-plugins/releases/tag/skill-bundle-2026.11.10)
 
 | 项目 | 版本与下载 | 形态 |
 | --- | --- | --- |
 | Sublation | [5.0.0-claude-code.4](https://github.com/Sven-Mirana/skill-plugins/releases/download/skill-bundle-2026.11.10/sublation-5.0.0-claude-code.4-9f340ce-github-source.zip) | Claude Code 插件源码 |
-| 皋陶 | [1.0.0-rc.16](https://github.com/Sven-Mirana/skill-plugins/releases/download/skill-bundle-2026.11.10/gaotao-native-github-full-1.0.0-rc.16.zip) | 插件完整源码包 |
-| 买卖合同纠纷 | [1.0.0-rc.13](https://github.com/Sven-Mirana/skill-plugins/releases/download/skill-bundle-2026.11.10/sales-contract-native-github-full-1.0.0-rc.13.zip) | 插件完整源码包 |
-| 追偿权纠纷 | [3.1.3-wb-r7](https://github.com/Sven-Mirana/skill-plugins/releases/download/skill-bundle-2026.11.10/dsh-recovery-right-wbr7-3.1.3-wb-r7.tgz) | DeepSeek Harness 原生安装包 |
-| 融资租赁普通直租纠纷 | [1.0.0-rc.10/b21](https://github.com/Sven-Mirana/skill-plugins/releases/download/skill-bundle-2026.11.10/financial-lease-direct-native-1.0.0-rc.10-b21.zip) | 普通直租插件完整源码包 |
+| 皋陶 | [1.0.0-rc.16.2](https://github.com/Sven-Mirana/skill-plugins/releases/download/legal-plugins-2026.12.25/gaotao-native-github-full-1.0.0-rc.16.2.zip) | 插件完整源码包 |
+| 买卖合同纠纷 | [1.0.0-rc.13.2](https://github.com/Sven-Mirana/skill-plugins/releases/download/legal-plugins-2026.12.25/sales-contract-native-github-full-1.0.0-rc.13.2.zip) | 插件完整源码包 |
+| 追偿权纠纷 | [3.1.3-wb-r7.2](https://github.com/Sven-Mirana/skill-plugins/releases/download/legal-plugins-2026.12.25/dsh-recovery-right-wbr7-3.1.3-wb-r7.2.tgz) | DeepSeek Harness 原生安装包 |
+| 融资租赁普通直租纠纷 | [1.0.0-rc.10.2](https://github.com/Sven-Mirana/skill-plugins/releases/download/legal-plugins-2026.12.25/financial-lease-direct-native-github-full-1.0.0-rc.10.2.zip) | 普通直租插件完整源码包 |
 | 诉讼可视化 | [Mac rc.5 和 Windows rc.6](#诉讼可视化) | 原生插件源码和安装包 |
+
+## 皋陶、买卖合同、追偿权与普通直租
+
+四个包更新了文书中的字母检查。带有 MA 的统一社会信用代码、合同编号、设备型号和 1#楼等可以按原件填写。皋陶、买卖、直租改用标准输入传递核对所需的来源信息，出件目录不再附带来源号码与邮箱清单。直租修复了旧版完整包安装和自检时的文件校验错误。
+
+**付款归属风险**　买卖和直租中，同一笔付款写有多个合同号、只写尾号或涉及补充协议时，程序可能把别的合同款计入本案，低估欠款。即使检查通过，也请逐笔核对合同和回单，归属不清的款项列为待核。
+
+**编号核对**　追偿权只核对编号写法，抄错一位也可能出件。其他三包登记来源后可核对部分编号，纯数字、单字母和不规则编号仍需人工核对。
+
+文书、回执和日志可能包含案情、文件名和路径。请使用不含个人信息的目录名、文件名和案件标识。出件后核对退出码和回执，只对外提供人工复核过的文书。
+
+皋陶、买卖、直租请下载完整 ZIP，按包内 README 和 SKILL.md 安装。追偿权请下载 DeepSeek Harness 原生 TGZ。直租请使用 rc.10.2，旧版 b21 完整包存在安装问题。
 
 ## 诉讼可视化
 
